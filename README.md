@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Farm Cafe
 
-## Getting Started
+Turns photos of a shop's handwritten daily sales reports into digital records,
+with daily and monthly sales, expenses, profit and stock tracking.
 
-First, run the development server:
+## How it works
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. **Upload** a photo of the day's handwritten report.
+2. **AI reads it:** Gemini picks out the date, items sold, cash and M-PESA
+   totals, opening and closing stock, and expenses.
+3. **Review and correct:** the app warns you if the totals don't add up or the
+   opening stock doesn't match the last closing count. No figures reach your
+   records until you confirm them.
+4. **Dashboard:** see the latest day, monthly totals, current stock and full
+   sales history.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Total Sales = cash + M-PESA. Profit = Total Sales − the expenses on the reports.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Built with
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js, TypeScript, Tailwind CSS, Supabase (database, login and photo storage)
+and Google Gemini.
 
-## Learn More
+## Setup
 
-To learn more about Next.js, take a look at the following resources:
+You need Node.js 20.9 or newer, [pnpm](https://pnpm.io/installation), a
+[Supabase](https://supabase.com) project and a
+[Gemini API key](https://aistudio.google.com/apikey).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Install the packages and create your settings file:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   pnpm install
+   cp .env.example .env.local
+   ```
 
-## Deploy on Vercel
+2. Fill in `.env.local` with your Supabase URL, Supabase publishable key and
+   Gemini key. Never commit this file.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. In the Supabase SQL Editor, run these files once, in this order:
+   1. `supabase/schema.sql`
+   2. `supabase/create_daily_report.sql`
+   3. `supabase/dashboard_views.sql`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. In Supabase, go to **Authentication → Users → Add user** and create your
+   login. The app has no sign-up page.
+
+5. Start the app and open http://localhost:3000:
+
+   ```bash
+   pnpm dev
+   ```
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Run the app for development |
+| `pnpm build` | Make a production build |
+| `pnpm start` | Run the production build |
+| `pnpm lint` | Check the code for problems |
+
+## Good to know
+
+- Free Supabase projects pause when unused. If login suddenly stops working,
+  check the Supabase dashboard and resume the project.
+- Gemini's free tier limits how many photos can be read each day.
+- Only one report can be saved per date.
+
+Build status and design decisions are in [PROGRESS.md](PROGRESS.md).
