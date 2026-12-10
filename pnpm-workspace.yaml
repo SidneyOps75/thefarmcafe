@@ -1,0 +1,5 @@
+# Neither package needs its install script: @google/genai's is a no-op and
+# protobufjs's only prints a version warning.
+allowBuilds:
+  '@google/genai': false
+  protobufjs: false
